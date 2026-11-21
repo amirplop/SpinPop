@@ -60,6 +60,15 @@ jobs:
             echo 'Script compilation failed'
             exit 1
           fi
+      - name: Smoke-test gameplay startup
+        working-directory: SPIN_POP
+        run: |
+          cp ../overrides/smoke_gameplay.gd scripts/smoke_gameplay.gd
+          set -o pipefail
+          godot --headless --path . --script res://scripts/smoke_gameplay.gd 2>&1 | tee godot-smoke.log
+          grep -q 'SMOKE_SUCCESS:' godot-smoke.log
+          if grep -E 'SCRIPT ERROR:|Invalid call|Invalid get index|SMOKE:' godot-smoke.log; then exit 1; fi
+
       - name: Export APK
         working-directory: SPIN_POP
         run: |
