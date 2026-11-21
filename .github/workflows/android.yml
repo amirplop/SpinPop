@@ -41,7 +41,7 @@ jobs:
           "$SDKMANAGER" "platform-tools" "build-tools;34.0.0" "platforms;android-34"
           mkdir -p "$HOME/.android" "$HOME/.config/godot"
           keytool -genkeypair -keystore "$HOME/.android/debug.keystore" -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android Debug,O=Android,C=US" -noprompt
-          sed -i 's|keystore/debug=""|keystore/debug="'"${HOME}"'/\.android/debug.keystore"|g' SPIN_POP/export_presets.cfg
+          sed -i "s|keystore/debug=\"\"|keystore/debug=\"$HOME/.android/debug.keystore\"|" SPIN_POP/export_presets.cfg
           cat > "$HOME/.config/godot/editor_settings-4.tres" <<EOF
           [gd_resource type="EditorSettings" format=3]
 
