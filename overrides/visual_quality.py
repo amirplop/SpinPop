@@ -93,3 +93,16 @@ project.write_text(config)
 
 (root / "scripts/GameplayPolish.gd").write_text(Path("overrides/GameplayPolish.gd").read_text())
 print("Applied mobile-responsive layout and distinctive colorful jelly tiles")
+
+
+# A row is not appended to board until its seven colors are generated.
+# The original generator erroneously read board[y] while building row y,
+# leaving the entire board invalid and visually monochrome.
+manager = root / "autoloads/GameManager.gd"
+code = manager.read_text()
+old = "if x >= 2 and board[y][x-1] == board[y][x-2]:\n\t\t\t\tforbidden.append(board[y][x-1])"
+new = "if x >= 2 and row[x-1] == row[x-2]:\n\t\t\t\tforbidden.append(row[x-1])"
+if old not in code:
+    raise RuntimeError("Board-generation bug pattern not found")
+manager.write_text(code.replace(old,new))
+print("Fixed GameManager random board generation out-of-range indexing")
