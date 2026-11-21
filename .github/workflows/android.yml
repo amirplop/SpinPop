@@ -19,6 +19,7 @@ jobs:
           unzip -q /tmp/SPIN_POP_project.zip
           test -f SPIN_POP/project.godot
           test -f SPIN_POP/export_presets.cfg
+          python3 overrides/fix_gdscript.py
       - name: Install Java 17
         uses: actions/setup-java@v4
         with:
