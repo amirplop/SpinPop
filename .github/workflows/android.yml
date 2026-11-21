@@ -30,10 +30,9 @@ jobs:
           version: 4.3.0
           use-dotnet: false
           include-templates: true
-      - name: Install Android SDK
-        uses: android-actions/setup-android@v3
       - name: Configure Android SDK
         run: |
+          echo "ANDROID_HOME=${ANDROID_HOME:-/usr/local/lib/android/sdk}" >> "$GITHUB_ENV"
           yes | sdkmanager --licenses > /dev/null || true
           sdkmanager "platform-tools" "build-tools;34.0.0" "platforms;android-34"
           mkdir -p "$HOME/.android" "$HOME/.config/godot"
